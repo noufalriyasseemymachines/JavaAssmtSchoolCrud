@@ -1,22 +1,32 @@
 package com.example.StudentCrudWithDb.service;
 
+import com.example.StudentCrudWithDb.dto.StudentBasicDto;
+import com.example.StudentCrudWithDb.dto.StudentDto;
 import com.example.StudentCrudWithDb.model.Student;
 import com.example.StudentCrudWithDb.response.StudentResponse;
+import jakarta.validation.Valid;
 
 import java.util.List;
 
 public interface StudentService {
-    StudentResponse addStudent(Student student);
-
-    StudentResponse addingMultipleStudents(List<Student> studentList);
+    StudentResponse addStudent(@Valid StudentDto studentDto);
 
     List<Student> getAllStudents();
 
-    StudentResponse getStudentById(String id);
+    Student getStudentById(String id);
 
     StudentResponse deleteStudentById(String id);
 
-    StudentResponse updateStudentById(String id,Student student);
+    List<Student> getStudentByGender(String data);
 
-    List<Student> getMaleStudentsOnly(String data);
+    List<Student> getTop3Students();
+
+
+    List<StudentBasicDto> getStudentsBasicDetails();
+
+    StudentResponse updateStudentById(@Valid StudentDto student,String id);
+
+    List<Student> getFirstRankedStudentsFomEachClass();
+
+    List<Student> getStudentByName(String name);
 }
